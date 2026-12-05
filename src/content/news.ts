@@ -13,6 +13,39 @@ export type NewsArticle = {
 
 const articles: NewsArticle[] = [
   {
+    slug: "open-xchange-app-suite-bimi-cache-cleanup",
+    title: "Open-Xchange adds BIMI cache cleanup to App Suite",
+    description: "A November patch and December’s App Suite 8.55 release add nightly cleanup of expired BIMI lookups, helping operators control database growth.",
+    category: "Mailbox support",
+    published: "2026-12-05",
+    announcementDate: "2026-11-17",
+    sections: [
+      {
+        heading: "Which releases include the fix",
+        paragraphs: [
+          "Open-Xchange’s 17 November 2026 release notes describe a fix for BIMI lookup tables that kept growing as expired entries accumulated. The 18 November public patch shipped the fix in App Suite UI versions 8.52.10, 8.53.9 and 8.54.6. The 2 December App Suite 8.55 release shipped it in UI version 8.55.3.",
+          "A scheduled Kubernetes job now removes expired entries nightly. Operators who have enabled BIMI should check the Helm settings bimiCleanup.enabled and bimiCleanup.schedule and confirm that the job runs after upgrading.",
+        ],
+      },
+      {
+        heading: "What senders should check",
+        paragraphs: [
+          "App Suite operators enable BIMI for their own deployments. If you are testing a logo, use a mailbox where the feature is enabled and verify that the test message passes DMARC. App Suite can show the logo in the message list and the open message, subject to the deployment’s settings and lookup result.",
+          "The cleanup removes entries after they expire. Open-Xchange documents a 30-day expiry for cached lookups that found no logo, so a newly published BIMI record can still take time to appear.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Open-Xchange shipment history for November and December", url: "https://wiki.open-xchange.com/wiki/index.php?title=AppSuite:Versioning_and_Numbering#2026" },
+      { label: "App Suite UI 8.52.10 changelog", url: "https://documentation.open-xchange.com/appsuite/releases/8.52/changelogs/ui.html#_8-52-10-2026-11-17" },
+      { label: "App Suite UI 8.53.9 changelog", url: "https://documentation.open-xchange.com/appsuite/releases/8.53/changelogs/ui.html#_8-53-9-2026-11-17" },
+      { label: "App Suite UI 8.54.6 changelog", url: "https://documentation.open-xchange.com/appsuite/releases/8.54/changelogs/ui.html#_8-54-6-2026-11-17" },
+      { label: "App Suite UI 8.55.2 changelog", url: "https://documentation.open-xchange.com/appsuite/releases/8.55/changelogs/ui.html#_8-55-2-2026-11-17" },
+      { label: "Open-Xchange BIMI deployment guide", url: "https://documentation.open-xchange.com/ui/8.55.2/configuration/bimi.html" },
+    ],
+    relatedLink: { label: "Review your BIMI setup", href: "/guides/bimi-setup" },
+  },
+  {
     slug: "digicert-mark-certificate-domain-validation",
     title: "DigiCert tightens domain validation for BIMI mark certificates",
     description: "DigiCert will enforce account validation settings on mark certificate API orders from 12 November and require more remote checks from 1 December.",
