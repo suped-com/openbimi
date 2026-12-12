@@ -13,6 +13,78 @@ export type NewsArticle = {
 
 const articles: NewsArticle[] = [
   {
+    slug: "sectigo-vmc-department-orders",
+    title: "Sectigo fixes organisation names on departmental VMC orders",
+    description: "Sectigo Certificate Manager could put a department’s name in place of the organisation’s on a Verified Mark Certificate order. Version 26.12 fixes the error.",
+    category: "Certificates",
+    published: "2026-12-12",
+    announcementDate: "2026-12-12",
+    sections: [
+      {
+        heading: "Which orders were affected",
+        paragraphs: [
+          "On 12 December 2026, Sectigo released Certificate Manager Enterprise 26.12. The fix, listed as SCM-15347, applies to Verified Mark Certificate (VMC) orders that administrators created under a department.",
+          "For a private company, Sectigo checks the name on the request against the company’s legal name. Using a department name there can create a mismatch during validation.",
+        ],
+      },
+      {
+        heading: "How to review a pending request",
+        paragraphs: [
+          "Open Certificates → Mark Certificates and look for entries with verification type “Verified” and status “Requested”. Check the Organization and Department fields separately. If the department appears in place of the company’s legal name, have an administrator correct the request before approval.",
+          "Sectigo’s release notes cover order creation. They give no instructions to replace existing certificates or change BIMI DNS records.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Sectigo Certificate Manager Enterprise 26.12 fixes", url: "https://docs.sectigo.com/scm/scm-enterprise-release-notes/scm-enterprise-release-notes#resolved-issues-scm-26-12" },
+      { label: "Sectigo’s legal identity checks for mark certificates", url: "https://www.sectigo.com/faqs/detail/VMC-and-CMC-Certificates-Validation" },
+      { label: "Mark certificate fields and request statuses in Certificate Manager", url: "https://docs.sectigo.com/scm/scm-administrator/understanding-mark-certificates" },
+      { label: "Sectigo’s guide to reviewing and editing requests", url: "https://docs.sectigo.com/scm/scm-administrator/managing-mark-certificate-requests" },
+    ],
+    relatedLink: { label: "Review mark certificate requirements", href: "/guides/mark-certificates" },
+  },
+  {
+    slug: "godaddy-bimi-mark-certificates",
+    title: "GoDaddy launches BIMI mark certificates for small businesses",
+    description: "GoDaddy’s launch gives small businesses two ways to verify a logo. Its issuer, Starfield, has also clarified which DNS record to use for domain checks.",
+    category: "Certificates",
+    published: "2026-12-12",
+    announcementDate: "2026-12-08",
+    sections: [
+      {
+        heading: "What evidence to gather",
+        paragraphs: [
+          "On 8 December 2026, GoDaddy announced that small businesses could apply for Common Mark Certificates (CMCs) and Verified Mark Certificates (VMCs). Both require checks on the organisation and its control of the domain.",
+          "For a CMC based on prior use, check that the logo appears on a domain you control today and in an Internet Archive snapshot of the same domain from at least 12 months ago. This option is open to businesses without a registered trademark.",
+          "For a VMC, prepare proof of a qualifying registered trademark that matches the logo. GoDaddy does not require 12 months of prior use for this option.",
+        ],
+      },
+      {
+        heading: "Which DNS record to use",
+        paragraphs: [
+          "Starfield Technologies, which issues GoDaddy’s mark certificates, clarified its domain checks in a policy effective 11 December. If asked to prove control through a DNS change, publish the value Starfield supplies in a TXT record at the specified name.",
+          "The previous policy also listed CAA for this check. Version 2.0 explicitly excludes CAA and CNAME records as proof for this method. The check is separate from publishing your BIMI record.",
+        ],
+      },
+      {
+        heading: "What to check with mailbox providers",
+        paragraphs: [
+          "Before ordering, check whether the mailbox providers you want to reach accept the issuer and certificate type. Each provider chooses which issuers to trust and when to display a logo.",
+          "For Gmail, Google requires messages to pass DMARC and the domain’s quarantine or reject policy to cover all mail. Gmail supports both certificate types for logos and reserves its verification checkmark for senders verified with a VMC.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "GoDaddy’s 8 December launch announcement", url: "https://aboutus.godaddy.net/newsroom/news-releases/press-release-details/2026/GoDaddy-Launches-Verified-Branded-Email-for-Small-Business-Owners-Building-Trust-for-Shoppers/default.aspx" },
+      { label: "GoDaddy’s 2 November guide to mark verification", url: "https://www.godaddy.com/resources/news/how-godaddy-issues-mark-certificates-for-bimi" },
+      { label: "Starfield mark certificate policy v2.0, section 3.2.2.3.7", url: "https://raw.githubusercontent.com/godaddy/cp-cps/f76f6ede251d80bfe4ac45a056349c272eb73ebb/cpcps/MarkCPCPS.md" },
+      { label: "Starfield’s previous policy v1.3, section 3.2.2.3.7", url: "https://raw.githubusercontent.com/godaddy/cp-cps/f76f6ede251d80bfe4ac45a056349c272eb73ebb/cpcps/previous/MarkCPCPS_01_03.md" },
+      { label: "BIMI Group guidance on issuer recognition", url: "https://bimigroup.org/vmc-issuers/" },
+      { label: "Google’s BIMI requirements for Gmail", url: "https://knowledge.workspace.google.com/admin/security/set-up-bimi" },
+    ],
+    relatedLink: { label: "Compare VMCs and CMCs", href: "/guides/mark-certificates" },
+  },
+  {
     slug: "open-xchange-app-suite-bimi-cache-cleanup",
     title: "Open-Xchange adds BIMI cache cleanup to App Suite",
     description: "A November patch and December’s App Suite 8.55 release add nightly cleanup of expired BIMI lookups, helping operators control database growth.",
