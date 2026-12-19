@@ -13,6 +13,39 @@ export type NewsArticle = {
 
 const articles: NewsArticle[] = [
   {
+    slug: "wino-mail-bimi-sender-pictures",
+    title: "Wino Mail adds BIMI logos to sender pictures",
+    description: "Wino Mail 2.2.20 can show a brand logo next to a message. Senders who use several logos should check which one their default BIMI record points to.",
+    category: "Mailbox support",
+    published: "2026-12-19",
+    announcementDate: "2026-12-17",
+    sections: [
+      {
+        heading: "Which logo Wino looks for",
+        paragraphs: [
+          "Wino Mail released version 2.2.20 on 17 December 2026. The app can now use a BIMI logo as the sender picture. The same message may look different in your mailbox provider’s webmail.",
+          "Wino checks the default BIMI record for the domain in the From address. For mail from offers.example.com, it looks up default._bimi.offers.example.com. If there’s no record there, it tries default._bimi.example.com.",
+          "Even if you use a different selector for a campaign, check the l= tag in the default record. Wino follows that HTTPS link and looks for a square SVG Tiny PS logo no larger than 32 KiB.",
+        ],
+      },
+      {
+        heading: "How to test a message",
+        paragraphs: [
+          "In Wino, check that sender pictures are on under Settings → Mail → Message List. Send a test from the address you use for the campaign. Wino checks that the domain applies a quarantine or reject policy to all mail and that the message passes DMARC.",
+          "Wino normally caches domain results for a day, even when it finds no logo. If you just changed the record or artwork, allow time for a fresh lookup before changing it again.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Wino Mail 2.2.20 release notes", url: "https://github.com/bkaankose/Wino-Mail/releases/tag/v2.2.20.0" },
+      { label: "Wino’s message list settings", url: "https://www.winomail.app/docs/mail-settings" },
+      { label: "Wino 2.2.20 domain lookups, message checks and caching", url: "https://github.com/bkaankose/Wino-Mail/blob/v2.2.20.0/src/Wino.Services/BrandIndicators/BrandIndicatorService.cs" },
+      { label: "Wino’s checks for DMARC policy and the BIMI logo URL", url: "https://github.com/bkaankose/Wino-Mail/blob/v2.2.20.0/src/Wino.Services/BrandIndicators/BimiDnsRecords.cs#L108-L141" },
+      { label: "Wino’s SVG size and format checks", url: "https://github.com/bkaankose/Wino-Mail/blob/v2.2.20.0/src/Wino.Services/BrandIndicators/BimiSvgProfile.cs#L9-L52" },
+    ],
+    relatedLink: { label: "Check your domain’s BIMI record", href: "/check" },
+  },
+  {
     slug: "sectigo-vmc-department-orders",
     title: "Sectigo fixes organisation names on departmental VMC orders",
     description: "Sectigo Certificate Manager could put a department’s name in place of the organisation’s on a Verified Mark Certificate order. Version 26.12 fixes the error.",
@@ -46,9 +79,10 @@ const articles: NewsArticle[] = [
   {
     slug: "godaddy-bimi-mark-certificates",
     title: "GoDaddy launches BIMI mark certificates for small businesses",
-    description: "GoDaddy’s launch gives small businesses two ways to verify a logo. Its issuer, Starfield, has also clarified which DNS record to use for domain checks.",
+    description: "The BIMI Group now lists GoDaddy in its issuer directory. Before buying a CMC or VMC, check whether your target mailbox providers accept the listed root certificate.",
     category: "Certificates",
     published: "2026-12-12",
+    updated: "2026-12-19",
     announcementDate: "2026-12-08",
     sections: [
       {
@@ -67,9 +101,10 @@ const articles: NewsArticle[] = [
         ],
       },
       {
-        heading: "What to check with mailbox providers",
+        heading: "How to check the issuer",
         paragraphs: [
-          "Before ordering, check whether the mailbox providers you want to reach accept the issuer and certificate type. Each provider chooses which issuers to trust and when to display a logo.",
+          "The BIMI Group’s issuer directory, updated on 17 December, now lists GoDaddy. Google directs applicants to this directory in its Gmail setup guide. The entry links to GoDaddy’s mark certificate policy and the root certificate named “GoDaddy Verified Mark Root CA - VMCR1”.",
+          "Before ordering, ask the mailbox providers you want to reach whether they accept your chosen certificate type under that root. Each provider decides which issuers to trust and when to display a logo.",
           "For Gmail, Google requires messages to pass DMARC and the domain’s quarantine or reject policy to cover all mail. Gmail supports both certificate types for logos and reserves its verification checkmark for senders verified with a VMC.",
         ],
       },
@@ -79,7 +114,8 @@ const articles: NewsArticle[] = [
       { label: "GoDaddy’s 2 November guide to mark verification", url: "https://www.godaddy.com/resources/news/how-godaddy-issues-mark-certificates-for-bimi" },
       { label: "Starfield mark certificate policy v2.0, section 3.2.2.3.7", url: "https://raw.githubusercontent.com/godaddy/cp-cps/f76f6ede251d80bfe4ac45a056349c272eb73ebb/cpcps/MarkCPCPS.md" },
       { label: "Starfield’s previous policy v1.3, section 3.2.2.3.7", url: "https://raw.githubusercontent.com/godaddy/cp-cps/f76f6ede251d80bfe4ac45a056349c272eb73ebb/cpcps/previous/MarkCPCPS_01_03.md" },
-      { label: "BIMI Group guidance on issuer recognition", url: "https://bimigroup.org/vmc-issuers/" },
+      { label: "BIMI Group issuer directory and guidance on recognition", url: "https://bimigroup.org/vmc-issuers/" },
+      { label: "GoDaddy’s verified mark certificate chain", url: "https://certs.godaddy.com/repository" },
       { label: "Google’s BIMI requirements for Gmail", url: "https://knowledge.workspace.google.com/admin/security/set-up-bimi" },
     ],
     relatedLink: { label: "Compare VMCs and CMCs", href: "/guides/mark-certificates" },
@@ -87,15 +123,17 @@ const articles: NewsArticle[] = [
   {
     slug: "open-xchange-app-suite-bimi-cache-cleanup",
     title: "Open-Xchange adds BIMI cache cleanup to App Suite",
-    description: "A November patch and December’s App Suite 8.55 release add nightly cleanup of expired BIMI lookups, helping operators control database growth.",
+    description: "App Suite operators can get nightly cleanup of expired BIMI lookups on the 8.47 long-term support branch. The November patch included the fix in UI 8.47.10.",
     category: "Mailbox support",
     published: "2026-12-05",
+    updated: "2026-12-19",
     announcementDate: "2026-11-17",
     sections: [
       {
         heading: "Which releases include the fix",
         paragraphs: [
-          "Open-Xchange’s 17 November 2026 release notes describe a fix for BIMI lookup tables that kept growing as expired entries accumulated. The 18 November public patch shipped the fix in App Suite UI versions 8.52.10, 8.53.9 and 8.54.6. The 2 December App Suite 8.55 release shipped it in UI version 8.55.3.",
+          "Open-Xchange’s 17 November 2026 release notes describe a fix for BIMI lookup tables that kept growing as expired entries accumulated. Operators on App Suite 8.47 LTS received the fix in the 18 November public patch, which paired Helm chart 8.47.737 with UI version 8.47.10.",
+          "The same patch shipped the fix in App Suite UI versions 8.52.10, 8.53.9 and 8.54.6. The 2 December App Suite 8.55 release included it in UI version 8.55.3.",
           "A scheduled Kubernetes job now removes expired entries nightly. Operators who have enabled BIMI should check the Helm settings bimiCleanup.enabled and bimiCleanup.schedule and confirm that the job runs after upgrading.",
         ],
       },
@@ -109,6 +147,7 @@ const articles: NewsArticle[] = [
     ],
     sources: [
       { label: "Open-Xchange shipment history for November and December", url: "https://wiki.open-xchange.com/wiki/index.php?title=AppSuite:Versioning_and_Numbering#2026" },
+      { label: "App Suite 8.47 LTS changelog for UI 8.47.10", url: "https://documentation.open-xchange.com/appsuite/releases/lts/8.47/changelogs/ui.html#_8-47-10-2026-11-17" },
       { label: "App Suite UI 8.52.10 changelog", url: "https://documentation.open-xchange.com/appsuite/releases/8.52/changelogs/ui.html#_8-52-10-2026-11-17" },
       { label: "App Suite UI 8.53.9 changelog", url: "https://documentation.open-xchange.com/appsuite/releases/8.53/changelogs/ui.html#_8-53-9-2026-11-17" },
       { label: "App Suite UI 8.54.6 changelog", url: "https://documentation.open-xchange.com/appsuite/releases/8.54/changelogs/ui.html#_8-54-6-2026-11-17" },
@@ -120,29 +159,38 @@ const articles: NewsArticle[] = [
   {
     slug: "digicert-mark-certificate-domain-validation",
     title: "DigiCert tightens domain validation for BIMI mark certificates",
-    description: "DigiCert will enforce account validation settings on mark certificate API orders from 12 November and require more remote checks from 1 December.",
+    description: "DigiCert has closed two email validation methods to first-time users. Check where CertCentral will send approval requests for your next VMC or CMC.",
     category: "Certificates",
     published: "2026-11-07",
+    updated: "2026-12-19",
     announcementDate: "2026-11-03",
     sections: [
       {
-        heading: "API order rules from 12 November",
+        heading: "Who can still use a DNS contact",
         paragraphs: [
-          "DigiCert’s 3 November CertCentral changelog revision describes a change scheduled for 12 November 2026, no earlier than 14:00 UTC. CertCentral will apply the account’s list of allowed domain control validation (DCV) methods to Services API requests as well as the web interface.",
-          "The Verified Mark Certificate (VMC) and Common Mark Certificate (CMC) order endpoints both accept the optional dcv_method parameter. If an integration sends a method that the account has disabled, the order request will return an invalid_value error.",
-          "Compare the method your integration sends with the DCV methods enabled under Settings → Preferences → Advanced Settings in CertCentral. If the requested method is disabled, update the integration to use an allowed method or have your account administrator approve and enable the method you need. If your requests omit dcv_method, check the account’s default method.",
+          "From 17 December 2026, DigiCert limits two domain control validation (DCV) methods to CertCentral accounts that already used them. Both send approval emails to contacts listed in DNS, one via TXT records and the other via CAA records. Existing users can continue until DigiCert ends support or March 2028, whichever comes first.",
+          "For Verified Mark Certificate (VMC) and Common Mark Certificate (CMC) orders, DigiCert lists contacts published in TXT records as possible recipients. If your API request sets dcv_emails, DigiCert sends only to the addresses you specify. Check that your account can use those addresses and that someone monitors them.",
+          "If the contact is unavailable, check whether your account allows a standard address such as admin@example.com. Another option is to publish a random value from DigiCert in a DNS TXT record. That method proves control directly and does not rely on an email address in DNS.",
         ],
       },
       {
-        heading: "More network checks from 1 December",
+        heading: "Which methods the API accepts",
         paragraphs: [
-          "DigiCert’s September notice also set out a staged expansion of its domain-control checks, including for VMCs and CMCs. The transition began on 19 October 2026. DigiCert can use up to six remote network checks during the transition and can temporarily return to four.",
-          "From 1 December 2026, DigiCert plans to use six remote checks across at least two Regional Internet Registry regions. Four of the six must confirm its primary result. If too few checks agree, domain validation fails and DigiCert cannot issue the certificate.",
+          "DigiCert’s 3 November changelog revision set 12 November as the date for applying CertCentral’s list of allowed validation methods to Services API requests. VMC and CMC orders that specify a disabled method in dcv_method return an invalid_value error.",
+          "Compare the method your integration sends with the options under Settings → Preferences → Advanced Settings in CertCentral. If your requests omit dcv_method, check the account’s default method.",
+        ],
+      },
+      {
+        heading: "Network checks from 1 December",
+        paragraphs: [
+          "DigiCert’s transition to more remote checks began on 19 October. Its schedule called for six checks across at least two Regional Internet Registry regions from 1 December. At least four of the six must confirm the primary result for validation to succeed.",
           "If your DNS or HTTP validation uses IP allowlists, geographic restrictions or rate limits, review DigiCert’s published guidance before the next order or renewal. Check that DigiCert’s validation agents can reach the relevant records or files and receive consistent responses.",
         ],
       },
     ],
     sources: [
+      { label: "DigiCert’s 17 December restriction on validation emails to DNS contacts", url: "https://docs.digicert.com/en/whats-new/change-log/certcentral-change-log.html#december-17--2026" },
+      { label: "Email recipients and DNS validation options for VMC and CMC orders", url: "https://dev.digicert.com/certcentral-apis/services-api/workflows/verified-mark-certificate-or-common-mark-certificate-lifecycle.html#dcv-method" },
       { label: "DigiCert’s changelog for the 12 November API change", url: "https://docs.digicert.com/en/whats-new/change-log/certcentral-change-log.html#certcentral-services-api--dcv-method-settings-now-apply-to-api-requests-619426" },
       { label: "DigiCert’s VMC order endpoint", url: "https://dev.digicert.com/certcentral-apis/services-api/orders/order-verified-mark-certificate-vmc.html" },
       { label: "DigiCert’s CMC order endpoint", url: "https://dev.digicert.com/certcentral-apis/services-api/orders/order-common-mark-certificate-cmc.html" },
