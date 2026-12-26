@@ -13,6 +13,136 @@ export type NewsArticle = {
 
 const articles: NewsArticle[] = [
   {
+    slug: "alps-webmail-bimi-svg-checks",
+    title: "ALPS webmail tightens checks on BIMI logo files",
+    description: "ALPS 1.5.4 checks the entire SVG before showing a sender logo, even when the file comes from its cache. Incomplete or oversized files fail the check.",
+    category: "Mailbox support",
+    published: "2026-12-26",
+    announcementDate: "2026-12-26",
+    sections: [
+      {
+        heading: "Which files ALPS accepts",
+        paragraphs: [
+          "On 26 December 2026, ALPS changed how its webmail software handles BIMI logos. Version 1.5.3 read up to 1 MiB of each file. Version 1.5.4 checks whether the file exceeds that limit and rejects it if it does.",
+          "ALPS also checks that the file contains a complete, static SVG. It rejects animation and external references. A reference to a gradient defined inside the same file can still work.",
+        ],
+      },
+      {
+        heading: "What to check after an upgrade",
+        paragraphs: [
+          "If a logo disappears, download the file at the HTTPS address in your BIMI record’s l= tag. Check that the download is complete and that the artwork uses only resources inside the file. Other mail apps may set a smaller size limit.",
+          "ALPS now stores logos in a private cache. On Unix, the service account must own the cache directory and have exclusive access to it. Operators upgrading from 1.5.3 or earlier should upgrade all cluster nodes together and warn users that they’ll need to sign in again and relink accounts.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "ALPS 1.5.4 release and upgrade notes", url: "https://github.com/migadu/alps/releases/tag/v1.5.4" },
+      { label: "How ALPS 1.5.3 limited logo downloads", url: "https://github.com/migadu/alps/blob/v1.5.3/plugins/base/bimi.go#L207-L220" },
+      { label: "ALPS checks for downloaded and cached SVGs", url: "https://github.com/migadu/alps/pull/1461" },
+      { label: "ALPS logo size and cache permissions", url: "https://github.com/migadu/alps/pull/1458" },
+      { label: "ALPS 1.5.4 lookup and download checks", url: "https://github.com/migadu/alps/blob/v1.5.4/plugins/base/bimi.go#L320-L381" },
+    ],
+    relatedLink: { label: "Validate your SVG file", href: "/tools/svg-validator" },
+  },
+  {
+    slug: "bulwark-webmail-bimi-lookup-fix",
+    title: "Bulwark fixes BIMI lookups that could stall webmail",
+    description: "Checking a sender’s logo could stop Bulwark Webmail from responding, even for people trying to sign in. The right update depends on your Stalwart version.",
+    category: "Mailbox support",
+    published: "2026-12-26",
+    announcementDate: "2026-12-23",
+    sections: [
+      {
+        heading: "Which servers are affected",
+        paragraphs: [
+          "On 23 December 2026, Bulwark reported that checking a sender’s mark certificate or waiting for a DNS response could interrupt service for everyone on a webmail server. Bulwark says the issue affected availability and did not expose or alter messages.",
+          "The affected versions are 1.19.1 through 1.22.2 and 1.23.0 through 1.25.0 with the default settings. Servers with “No third-party traffic” enabled skip sender logo lookups and avoid this issue.",
+        ],
+      },
+      {
+        heading: "Choose the update for your mail server",
+        paragraphs: [
+          "For Stalwart 1.0.3 or later, use the current Bulwark release. Bulwark 1.25.1 introduced the fix on 23 December. It limits the work involved in checking each certificate and keeps slow DNS lookups for logos from delaying sign-ins.",
+          "For Stalwart 0.16.6 or later in the 0.16 series, or 1.0.0 through 1.0.2, use the latest Bulwark 1.22 release. Bulwark brought the fix to that branch in 1.22.3 on 25 December.",
+          "Docker users can update the Bulwark image for their branch. If you run Bulwark on your own copy of Node.js, update that runtime as well.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Bulwark’s advisory on BIMI lookups and server availability", url: "https://github.com/bulwarkmail/webmail/security/advisories/GHSA-8wj9-vc47-pc82" },
+      { label: "Bulwark 1.25.1 release notes", url: "https://github.com/bulwarkmail/webmail/releases/tag/1.25.1" },
+      { label: "Bulwark 1.22.3 release notes and Stalwart compatibility", url: "https://github.com/bulwarkmail/webmail/releases/tag/1.22.3" },
+    ],
+    relatedLink: { label: "Review how BIMI mark certificates work", href: "/guides/mark-certificates" },
+  },
+  {
+    slug: "sectigo-globalsign-bimi-certificate-transparency",
+    title: "Sectigo and GlobalSign clarify when BIMI logos enter public logs",
+    description: "A new logo can become public before you receive its mark certificate. If you’re planning a rebrand, check the timing with your issuer before placing the order.",
+    category: "Certificates",
+    published: "2026-12-26",
+    announcementDate: "2026-12-21",
+    sections: [
+      {
+        heading: "What the issuers clarified",
+        paragraphs: [
+          "Sectigo’s mark certificate policy, revised and effective on 21 December 2026, spells out what happens before it issues a Verified Mark Certificate (VMC) or Common Mark Certificate (CMC). Sectigo submits a preliminary version of the certificate to at least one public Certificate Transparency log.",
+          "GlobalSign clarified the same timing on 11 December. Its previous policy described logging within 24 hours of issuance. Version 1.2 explicitly places that step before issuance for publicly trusted mark certificates.",
+          "The BIMI Group’s June requirements already specified this sequence. The December revisions clarify the issuers’ policies without setting a new deadline for senders.",
+        ],
+      },
+      {
+        heading: "How to plan a confidential launch",
+        paragraphs: [
+          "The public log entry includes the logo and the certificate’s subject details. Sectigo’s policy lists the organisation’s name and street address among the required fields.",
+          "Check the artwork and address before applying. If the logo is under embargo, agree with your issuer on when it can submit the certificate to a log. Waiting until launch day to change your BIMI record won’t keep the artwork out of public logs.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Sectigo mark certificate policy v1.0.3, section 4.3.1 and Appendix A", url: "https://www.sectigo.com/uploads/legal/BIMI/Sectigo_Mark_Certificates_CP-CPS_-_v1.0.3.pdf#page=40" },
+      { label: "Sectigo’s required subject fields, section 7.1.4.2.2", url: "https://www.sectigo.com/uploads/legal/BIMI/Sectigo_Mark_Certificates_CP-CPS_-_v1.0.3.pdf#page=73" },
+      { label: "GlobalSign policy v1.2, section 4.3.1", url: "https://www.globalsign.com/en/repository/GlobalSign-Generic-CPCPS-v1.2.pdf#page=67" },
+      { label: "GlobalSign’s earlier wording in v1.1, section 4.3.1", url: "https://www.globalsign.com/en/repository/GlobalSign-Generic-CPCPS-v1.1.pdf#page=67" },
+      { label: "BIMI Group mark certificate requirements v1.8, section 4.3.1", url: "https://bimigroup.org/resources/VMC_Requirements_latest.pdf#page=70" },
+    ],
+    relatedLink: { label: "Compare VMCs and CMCs", href: "/guides/mark-certificates" },
+  },
+  {
+    slug: "bareed-dreamail-bimi-sender-pictures",
+    title: "Bareed and DreaMail add BIMI sender pictures",
+    description: "Bareed uses the artwork inside a verified mark certificate. DreaMail follows the logo link in DNS without validating the certificate.",
+    category: "Mailbox support",
+    published: "2026-12-26",
+    announcementDate: "2026-12-20",
+    sections: [
+      {
+        heading: "Which copy of the logo each app uses",
+        paragraphs: [
+          "On 20 December 2026, Bareed 0.6.50 added BIMI logos as contact pictures. This followed the 16 December release of 0.6.39, which introduced verified logos in the message list and reading pane.",
+          "Bareed 0.6.50 follows the a= link in the BIMI record, checks the mark certificate and uses the SVG inside it. A photo from your contacts or company directory takes priority.",
+          "DreaMail for Mac added sender logos in version 0.10.0 on 11 December. It checks that the message passed DMARC under an enforcing policy and looks for HTTPS links in both a= and l=. It downloads the SVG from l= without fetching or validating the certificate.",
+        ],
+      },
+      {
+        heading: "How to test a rebrand",
+        paragraphs: [
+          "If the apps show different artwork, compare the file at l= with the logo in the certificate at a=. Test with a sender who has no saved contact photo. A logo in DreaMail alone can’t confirm that the new certificate is valid.",
+          "DreaMail requests the SVG directly from your Mac, which can reveal your IP address to the logo host. To prevent those requests, turn off “Show sender logos” under Settings → Appearance.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Bareed 0.6.50 contact pictures", url: "https://github.com/Hamza-Labs-Core/Bareed/releases/tag/v0.6.50" },
+      { label: "Bareed 0.6.39 verified logos", url: "https://github.com/Hamza-Labs-Core/Bareed/releases/tag/v0.6.39" },
+      { label: "How Bareed 0.6.50 checks the certificate and selects the artwork", url: "https://github.com/Hamza-Labs-Core/Bareed/blob/v0.6.50/src/bimi.rs#L3401-L3503" },
+      { label: "DreaMail 0.10.0 release notes", url: "https://github.com/dreamail-app/dreamail/releases/tag/v0.10.0" },
+      { label: "DreaMail’s sender logo checks and privacy settings", url: "https://github.com/dreamail-app/dreamail/blob/v0.10.0/SECURITY.md#sender-logos-bimi" },
+      { label: "How DreaMail 0.10.0 reads the two HTTPS links", url: "https://github.com/dreamail-app/dreamail/blob/v0.10.0/Sources/DreaMail/Contacts/SenderLogos.swift#L44-L52" },
+    ],
+    relatedLink: { label: "Check your BIMI record", href: "/check" },
+  },
+  {
     slug: "wino-mail-bimi-sender-pictures",
     title: "Wino Mail adds BIMI logos to sender pictures",
     description: "Wino Mail 2.2.20 can show a brand logo next to a message. Senders who use several logos should check which one their default BIMI record points to.",
